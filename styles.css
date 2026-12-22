@@ -92,6 +92,8 @@ a { color: inherit; }
 .mood-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 21px; }
 .mood-chip { display: flex; align-items: center; gap: 9px; min-width: 0; min-height: 43px; padding: 0 11px; overflow: hidden; border: 1px solid rgba(255,255,255,.075); border-radius: 10px; color: #c2bcba; background: rgba(255,255,255,.028); cursor: pointer; text-align: left; transition: transform .2s, color .2s, border-color .2s, background .2s, box-shadow .2s; }
 .mood-chip:hover { transform: translateY(-1px); border-color: rgba(231,184,110,.35); color: var(--cream); background: rgba(255,255,255,.05); }
+.mood-chip:disabled, .switch:disabled, .again-button:disabled { opacity: .62; cursor: wait; }
+.mood-chip:disabled:hover { transform: none; }
 .mood-chip[aria-pressed="true"] { border-color: rgba(237,41,57,.62); color: #fff; background: linear-gradient(105deg, rgba(237,41,57,.18), rgba(237,41,57,.075)); box-shadow: inset 3px 0 0 var(--red), 0 4px 16px rgba(165,22,37,.1); }
 .mood-icon { display: grid; flex: 0 0 23px; width: 23px; height: 23px; place-items: center; border-radius: 7px; color: var(--mood-color, var(--gold)); background: color-mix(in srgb, var(--mood-color, var(--gold)) 14%, transparent); font-size: 13px; }
 .mood-name { overflow: hidden; font-size: 11px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }

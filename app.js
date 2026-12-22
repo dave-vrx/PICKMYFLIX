@@ -205,6 +205,13 @@
     else els.hint.textContent = "No more endless scrolling. Promise.";
   }
 
+  function setBusyControls(busy) {
+    els.moodGrid.querySelectorAll(".mood-chip").forEach((button) => { button.disabled = busy; });
+    els.runtime.disabled = busy;
+    els.avoidRepeats.disabled = busy;
+    els.again.disabled = busy;
+  }
+
   function clearCurrentResult() {
     currentMovie = null;
     els.movieResult.hidden = true;
@@ -304,6 +311,7 @@
     const delta = (desired - currentMod + 360) % 360;
     rotation += 5 * 360 + delta;
     spinning = true;
+    setBusyControls(true);
     els.spin.disabled = true;
     els.spin.querySelector(".button-copy strong").textContent = "Spinning…";
     els.wheelSegments.style.transition = "transform 4.6s cubic-bezier(.12,.73,.12,1)";
@@ -312,6 +320,7 @@
     const wait = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 250 : 4700;
     window.setTimeout(() => {
       spinning = false;
+      setBusyControls(false);
       els.spin.querySelector(".button-copy strong").textContent = "Spin the wheel";
       showMovie(winner);
       history.unshift(winner.id);
