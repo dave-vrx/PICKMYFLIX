@@ -1,0 +1,12 @@
+{
+  "name": "PickMyFlix — Movie Night Roulette",
+  "short_name": "PickMyFlix",
+  "description": "Pick a mood and let the movie wheel decide.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
